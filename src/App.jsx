@@ -113,94 +113,6 @@ function FigmaIcon() {
   );
 }
 
-function CharacterIllustration() {
-  return (
-    <svg
-      viewBox="0 0 420 460"
-      className="w-full h-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]"
-    >
-      <defs>
-        <radialGradient id="glow" cx="50%" cy="45%" r="60%">
-          <stop offset="0%" stopColor="#ff7a45" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#ff7a45" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="jacket" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#e8672c" />
-          <stop offset="100%" stopColor="#b8481a" />
-        </linearGradient>
-        <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f2b892" />
-          <stop offset="100%" stopColor="#e0a074" />
-        </linearGradient>
-      </defs>
-
-      <ellipse cx="210" cy="230" rx="190" ry="190" fill="url(#glow)" />
-
-      {/* body / jacket */}
-      <path
-        d="M90 460c0-90 30-150 60-175 20-17 40-25 60-25s40 8 60 25c30 25 60 85 60 175z"
-        fill="url(#jacket)"
-      />
-      <path
-        d="M150 300c15 40 90 40 105 0l8 30c-30 30-90 30-121 0z"
-        fill="#3a2c26"
-      />
-      {/* neck */}
-      <rect x="185" y="255" width="50" height="45" rx="12" fill="url(#skin)" />
-      {/* head */}
-      <ellipse cx="210" cy="205" rx="80" ry="85" fill="url(#skin)" />
-      {/* ears */}
-      <circle cx="130" cy="210" r="14" fill="url(#skin)" />
-      <circle cx="290" cy="210" r="14" fill="url(#skin)" />
-      {/* hair */}
-      <path
-        d="M132 175c-6-55 40-95 78-95s84 40 78 95c-10-25-35-15-40-35-10 20-35 12-45 0-8 20-30 12-40 0-6 18-25 20-31 35z"
-        fill="#3a2c26"
-      />
-      {/* beard */}
-      <path
-        d="M140 205c0 55 30 95 70 95s70-40 70-95c0 35-25 45-70 45s-70-10-70-45z"
-        fill="#4a372f"
-      />
-      {/* nose */}
-      <ellipse cx="210" cy="205" rx="14" ry="16" fill="#e2724a" />
-      {/* smile */}
-      <path
-        d="M178 232c10 18 44 18 54 0"
-        stroke="#3a2c26"
-        strokeWidth="6"
-        strokeLinecap="round"
-        fill="none"
-      />
-      {/* cheeks */}
-      <circle cx="160" cy="222" r="10" fill="#f0805a" opacity="0.5" />
-      <circle cx="260" cy="222" r="10" fill="#f0805a" opacity="0.5" />
-      {/* eyes */}
-      <ellipse cx="178" cy="188" rx="7" ry="9" fill="#2b201b" />
-      <ellipse cx="242" cy="188" rx="7" ry="9" fill="#2b201b" />
-      {/* brows */}
-      <path d="M164 168c8-6 20-6 28 0" stroke="#3a2c26" strokeWidth="6" strokeLinecap="round" fill="none" />
-      <path d="M228 168c8-6 20-6 28 0" stroke="#3a2c26" strokeWidth="6" strokeLinecap="round" fill="none" />
-
-      {/* raised arm + thumbs up */}
-      <path
-        d="M300 340c25-10 45-35 48-60 2-14-8-24-20-22-10 2-14 12-16 22-4 18-16 32-30 40z"
-        fill="url(#jacket)"
-      />
-      <circle cx="345" cy="262" r="16" fill="url(#skin)" />
-      <path d="M336 250c2-8 12-10 16-3" stroke="#c98a5e" strokeWidth="3" fill="none" strokeLinecap="round" />
-
-      {/* mug in other hand */}
-      <g transform="translate(95 300)">
-        <rect x="0" y="10" width="46" height="60" rx="8" fill="#d9451e" />
-        <ellipse cx="23" cy="10" rx="23" ry="8" fill="#f2ede3" />
-        <path d="M46 22c14 0 14 24 0 24" stroke="#d9451e" strokeWidth="8" fill="none" strokeLinecap="round" />
-      </g>
-      <ellipse cx="118" cy="330" rx="20" ry="16" fill="url(#skin)" />
-    </svg>
-  );
-}
-
 export default function App() {
   const mounted = useMount();
   const [active, setActive] = useState("Home");
@@ -270,44 +182,20 @@ export default function App() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,rgba(232,96,31,0.22),transparent_60%)]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_10%_90%,rgba(232,96,31,0.12),transparent_55%)]" />
 
-      {/* decorative lightning bolts */}
-      <svg
-        className="pointer-events-none absolute -right-6 top-0 h-[300px] w-[180px] animate-float-slow animate-flicker opacity-90"
-        viewBox="0 0 180 300"
-        fill="none"
-      >
-        <path
-          d="M120 0 30 150h55L60 300 160 120h-55z"
-          fill="url(#boltGrad1)"
-          stroke="#ffb27a"
-          strokeWidth="2"
-        />
-        <defs>
-          <linearGradient id="boltGrad1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ff8a4c" />
-            <stop offset="100%" stopColor="#7a1f05" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <svg
-        className="pointer-events-none absolute -left-10 bottom-0 h-[260px] w-[160px] animate-float-slow animate-flicker opacity-80"
+      {/* Replaced right lightning bolt with your custom background image */}
+      <img
+        src="light.png" 
+        alt=""
+        className="pointer-events-none absolute -right-6 top-0 h-[10px] w-[10px] object-contain animate-float-slow animate-flicker opacity-90"
+      />
+
+      {/* Replaced left lightning bolt with your custom background image */}
+      <img
+        src="../assets/light.png" 
+        alt=""
+        className="pointer-events-none absolute -left-10 bottom-0 h-[260px] w-[160px] object-contain animate-float-slow animate-flicker opacity-80"
         style={{ animationDelay: "1.2s" }}
-        viewBox="0 0 180 300"
-        fill="none"
-      >
-        <path
-          d="M120 0 30 150h55L60 300 160 120h-55z"
-          fill="url(#boltGrad2)"
-          stroke="#ffb27a"
-          strokeWidth="2"
-        />
-        <defs>
-          <linearGradient id="boltGrad2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ff8a4c" />
-            <stop offset="100%" stopColor="#7a1f05" />
-          </linearGradient>
-        </defs>
-      </svg>
+      />
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col px-6 py-6 md:px-12">
         {/* NAV */}
@@ -426,23 +314,25 @@ export default function App() {
             </div>
           </div>
 
-          {/* RIGHT: illustration + orbiting tech badges */}
+          {/* RIGHT: image + orbiting tech badges */}
           <div
             className={`relative flex flex-1 items-center justify-center ${
               mounted ? "reveal-pop" : ""
             }`}
             style={{ animationDelay: "0.3s" }}
           >
-            <div className="relative aspect-square w-full max-w-md">
+            <div className="relative aspect-square w-full max-w-md flex items-center justify-center">
               {/* orbit rings */}
               <div className="absolute inset-0 rounded-full border border-dashed border-white/10 animate-spin-slow" />
               <div className="absolute inset-8 rounded-full border border-dashed border-white/10 animate-spin-slow-rev" />
               <div className="absolute inset-0 rounded-full bg-[#e8601f]/10 blur-3xl animate-pulse-glow" />
 
-              {/* character */}
-              <div className="absolute inset-0">
-                <CharacterIllustration />
-              </div>
+              {/* Character replacement image */}
+              <img
+                src="../assets/heros.png"
+                alt="Noah Hero Character"
+                className="relative z-10 w-full h-full max-w-[280px] sm:max-w-[340px] object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]"
+              />
 
               {/* floating tech badges */}
               <Badge
@@ -452,7 +342,7 @@ export default function App() {
                 <HtmlIcon />
               </Badge>
               <Badge
-                className="-left-4 top-1/2 h-12 w-12 bg-white/95"
+                className="left-0 top-1/2 h-12 w-12 bg-white/95"
                 style={{ animationDelay: "1.1s" }}
               >
                 <CssIcon />
