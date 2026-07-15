@@ -21,8 +21,15 @@ const NAV_LINKS = ["Home", "Skills", "Experience", "Connect"];
 function Badge({ children, className = "", style = {} }) {
   return (
     <div
-      className={`absolute flex items-center justify-center rounded-2xl shadow-lg animate-float ${className}`}
-      style={style}
+      className={`absolute flex items-center justify-center rounded-xl shadow-lg bg-white/90 p-2.5 animate-float ${className}`}
+      style={{
+        ...style,
+        // Centering helper to make sure the badge itself is perfectly centered on its orbital point
+        left: "50%",
+        top: "50%",
+        marginLeft: "-24px", 
+        marginTop: "-24px",
+      }}
     >
       {children}
     </div>
@@ -137,8 +144,8 @@ export default function App() {
           to { transform: rotate(0deg); }
         }
         @keyframes pulseGlow {
-          0%, 100% { opacity: 0.35; transform: scale(1); }
-          50% { opacity: 0.6; transform: scale(1.06); }
+          0%, 100% { opacity: 0.45; transform: scale(1); }
+          50% { opacity: 0.75; transform: scale(1.05); }
         }
         @keyframes flicker {
           0%, 100% { opacity: 1; }
@@ -156,8 +163,8 @@ export default function App() {
         }
         .animate-float { animation: floatY 4.5s ease-in-out infinite; }
         .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
-        .animate-spin-slow { animation: spinSlow 22s linear infinite; }
-        .animate-spin-slow-rev { animation: spinSlowReverse 28s linear infinite; }
+        .animate-spin-slow { animation: spinSlow 32s linear infinite; }
+        .animate-spin-slow-rev { animation: spinSlowReverse 32s linear infinite; }
         .animate-pulse-glow { animation: pulseGlow 5s ease-in-out infinite; }
         .animate-flicker { animation: flicker 3.2s ease-in-out infinite; }
         .reveal {
@@ -178,22 +185,22 @@ export default function App() {
         }
       `}</style>
 
-      {/* ambient background glow */}
+      {/* Ambient background glows */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,rgba(232,96,31,0.22),transparent_60%)]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_10%_90%,rgba(232,96,31,0.12),transparent_55%)]" />
 
-      {/* Replaced right lightning bolt with your custom background image */}
-      <img
-        src="light.png" 
-        alt=""
-        className="pointer-events-none absolute -right-6 top-0 h-[10px] w-[10px] object-contain animate-float-slow animate-flicker opacity-90"
-      />
-
-      {/* Replaced left lightning bolt with your custom background image */}
+      {/* TOP-RIGHT LIGHTNING (Cropped exactly like the image) */}
       <img
         src="../assets/light.png" 
         alt=""
-        className="pointer-events-none absolute -left-10 bottom-0 h-[260px] w-[160px] object-contain animate-float-slow animate-flicker opacity-80"
+        className="pointer-events-none absolute -right-16 -top-10 h-[280px] w-[200px] object-contain rotate-[15deg] animate-float-slow animate-flicker opacity-90"
+      />
+
+      {/* BOTTOM-LEFT LIGHTNING (Behind the testimonial card) */}
+      <img
+        src="../assets/light.png" 
+        alt=""
+        className="pointer-events-none absolute -left-12 bottom-4 h-[300px] w-[200px] object-contain -rotate-[12deg] animate-float-slow animate-flicker opacity-80 z-0"
         style={{ animationDelay: "1.2s" }}
       />
 
@@ -244,9 +251,10 @@ export default function App() {
         </nav>
 
         {/* HERO */}
-        <div className="relative mt-10 flex flex-1 flex-col-reverse items-center gap-10 md:mt-16 md:flex-row md:items-center">
+        <div className="relative mt-10 flex flex-1 flex-col-reverse items-center gap-10 md:mt-16 md:flex-row md:items-stretch">
+          
           {/* LEFT: copy */}
-          <div className="relative z-10 flex-1">
+          <div className="relative z-10 flex-1 pb-10 md:pb-0 flex flex-col justify-center">
             <p
               className={`mb-4 text-lg text-white/70 ${mounted ? "reveal" : ""}`}
               style={{ animationDelay: "0.1s" }}
@@ -288,9 +296,9 @@ export default function App() {
               </button>
             </div>
 
-            {/* testimonial card */}
+            {/* testimonial card (placed in front of bottom-left lightning bolt) */}
             <div
-              className={`relative mt-14 max-w-sm rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm ${
+              className={`relative z-10 mt-14 max-w-sm rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md ${
                 mounted ? "reveal" : ""
               }`}
               style={{ animationDelay: "0.6s" }}
@@ -314,59 +322,94 @@ export default function App() {
             </div>
           </div>
 
-          {/* RIGHT: image + orbiting tech badges */}
+          {/* RIGHT: Orbit cropped to bottom-right corner, character centered perfectly over it */}
           <div
-            className={`relative flex flex-1 items-center justify-center ${
+            className={`relative flex flex-1 items-end justify-center min-h-[500px] md:justify-end ${
               mounted ? "reveal-pop" : ""
             }`}
             style={{ animationDelay: "0.3s" }}
           >
-            <div className="relative aspect-square w-full max-w-md flex items-center justify-center">
-              {/* orbit rings */}
-              <div className="absolute inset-0 rounded-full border border-dashed border-white/10 animate-spin-slow" />
-              <div className="absolute inset-8 rounded-full border border-dashed border-white/10 animate-spin-slow-rev" />
-              <div className="absolute inset-0 rounded-full bg-[#e8601f]/10 blur-3xl animate-pulse-glow" />
+            {/* Outer Orbit Container - shifted partially down and right like the original */}
+            <div className="absolute right-0 bottom-0 z-10 h-[680px] w-[680px] translate-x-1/4 translate-y-1/4 pointer-events-none">
+              
+              {/* Vibrant glowing background backdrop */}
+              <div className="absolute inset-0 rounded-full bg-[#e8601f]/15 blur-[100px] animate-pulse-glow" />
 
-              {/* Character replacement image */}
-              <img
-                src="../assets/heros.png"
-                alt="Noah Hero Character"
-                className="relative z-10 w-full h-full max-w-[280px] sm:max-w-[340px] object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]"
-              />
+              {/* Bold Outer Ring Track (where badges rotate) */}
+              <div className="absolute inset-0 rounded-full border-2 border-dashed border-[#e8601f]/30" />
+              
+              {/* Inner Guide Ring */}
+              <div className="absolute inset-20 rounded-full border border-dashed border-white/15" />
 
-              {/* floating tech badges */}
-              <Badge
-                className="left-2 top-10 h-12 w-12 bg-white/95"
-                style={{ animationDelay: "0.2s" }}
-              >
-                <HtmlIcon />
-              </Badge>
-              <Badge
-                className="left-0 top-1/2 h-12 w-12 bg-white/95"
-                style={{ animationDelay: "1.1s" }}
-              >
-                <CssIcon />
-              </Badge>
-              <Badge
-                className="bottom-4 left-10 h-12 w-12 bg-white/95"
-                style={{ animationDelay: "0.6s" }}
-              >
-                <NodeIcon />
-              </Badge>
-              <Badge
-                className="right-0 top-16 h-12 w-12 bg-white/95"
-                style={{ animationDelay: "1.6s" }}
-              >
-                <FigmaIcon />
-              </Badge>
-              <Badge
-                className="right-2 bottom-16 h-11 w-11 bg-[#F0DB4F]"
-                style={{ animationDelay: "0.9s" }}
-              >
-                <JsIcon />
-              </Badge>
+              {/* Rotating Wrapper (Controls the speed of the orbits) */}
+              <div className="absolute inset-0 rounded-full animate-spin-slow">
+                
+                {/* HTML Badge - 0deg (Top) */}
+                <div className="absolute inset-0" style={{ transform: "rotate(0deg)" }}>
+                  <div className="absolute top-0 left-1/2">
+                    <div className="animate-spin-slow-rev">
+                      <Badge className="h-12 w-12">
+                        <HtmlIcon />
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+
+                {/* CSS Badge - 72deg */}
+                <div className="absolute inset-0" style={{ transform: "rotate(72deg)" }}>
+                  <div className="absolute top-0 left-1/2">
+                    <div className="animate-spin-slow-rev">
+                      <Badge className="h-12 w-12" style={{ transform: "rotate(-72deg)" }}>
+                        <CssIcon />
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Node JS Badge - 144deg */}
+                <div className="absolute inset-0" style={{ transform: "rotate(144deg)" }}>
+                  <div className="absolute top-0 left-1/2">
+                    <div className="animate-spin-slow-rev">
+                      <Badge className="h-12 w-12" style={{ transform: "rotate(-144deg)" }}>
+                        <NodeIcon />
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Figma Badge - 216deg */}
+                <div className="absolute inset-0" style={{ transform: "rotate(216deg)" }}>
+                  <div className="absolute top-0 left-1/2">
+                    <div className="animate-spin-slow-rev">
+                      <Badge className="h-12 w-12" style={{ transform: "rotate(-216deg)" }}>
+                        <FigmaIcon />
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+
+                {/* JS Badge - 288deg */}
+                <div className="absolute inset-0" style={{ transform: "rotate(288deg)" }}>
+                  <div className="absolute top-0 left-1/2">
+                    <div className="animate-spin-slow-rev">
+                      <Badge className="h-12 w-12 !bg-[#F0DB4F]" style={{ transform: "rotate(-288deg)" }}>
+                        <JsIcon />
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
             </div>
+
+            {/* The Character Image - positioned exactly over the orbit's crest/top */}
+            <img
+              src="../assets/heros.png"
+              alt="Noah Hero Character"
+              className="relative z-20 w-full max-w-[300px] sm:max-w-[360px] md:mr-10 mb-8 object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]"
+            />
           </div>
+
         </div>
       </div>
     </div>
