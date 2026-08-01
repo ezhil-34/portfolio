@@ -24,7 +24,6 @@ function Badge({ children, className = "", style = {} }) {
       className={`absolute flex items-center justify-center rounded-xl shadow-lg bg-white/90 p-2.5 animate-float ${className}`}
       style={{
         ...style,
-        // Centering helper to make sure the badge itself is perfectly centered on its orbital point
         left: "50%",
         top: "50%",
         marginLeft: "-24px", 
@@ -158,8 +157,12 @@ export default function App() {
           to { opacity: 1; transform: translateY(0); }
         }
         @keyframes popIn {
-          from { opacity: 0; transform: scale(0.85); }
+          from { opacity: 0; transform: scale(2); }
           to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideUp {
+          from { opacity: 0; transform: translateY(60px); }
+          to { opacity: 1; transform: translateY(0); }
         }
         .animate-float { animation: floatY 4.5s ease-in-out infinite; }
         .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
@@ -167,18 +170,22 @@ export default function App() {
         .animate-spin-slow-rev { animation: spinSlowReverse 32s linear infinite; }
         .animate-pulse-glow { animation: pulseGlow 5s ease-in-out infinite; }
         .animate-flicker { animation: flicker 3.2s ease-in-out infinite; }
+        .animate-slide-up {
+          opacity: 0;
+          animation: slideUp 10s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
         .reveal {
           opacity: 0;
-          animation: riseIn 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
+          animation: riseIn 2s cubic-bezier(0.16,1,0.3,1) forwards;
         }
         .reveal-pop {
           opacity: 0;
-          animation: popIn 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
+          animation: popIn 2s cubic-bezier(0.16,1,0.3,1) forwards;
         }
         @media (prefers-reduced-motion: reduce) {
           .animate-float, .animate-float-slow, .animate-spin-slow,
           .animate-spin-slow-rev, .animate-pulse-glow, .animate-flicker,
-          .reveal, .reveal-pop {
+          .animate-slide-up, .reveal, .reveal-pop {
             animation: none !important;
             opacity: 1 !important;
           }
@@ -189,18 +196,20 @@ export default function App() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,rgba(232,96,31,0.22),transparent_60%)]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_10%_90%,rgba(232,96,31,0.12),transparent_55%)]" />
 
-      {/* TOP-RIGHT LIGHTNING (Cropped exactly like the image) */}
+      {/* TOP-RIGHT LIGHTNING */}
+     {/* TOP-RIGHT LIGHTNING (Moved inward) */}
       <img
         src="../assets/light.png" 
         alt=""
-        className="pointer-events-none absolute -right-16 -top-10 h-[280px] w-[200px] object-contain rotate-[15deg] animate-float-slow animate-flicker opacity-90"
+        className="pointer-events-none absolute right-2 top-2 h-[260px] w-[180px] object-contain rotate-[12deg] animate-float-slow animate-flicker opacity-90 z-0"
       />
 
-      {/* BOTTOM-LEFT LIGHTNING (Behind the testimonial card) */}
+      {/* BOTTOM-LEFT LIGHTNING (Moved inward) */}
+    {/* BOTTOM-LEFT LIGHTNING (Rotated slightly to the right) */}
       <img
         src="../assets/light.png" 
         alt=""
-        className="pointer-events-none absolute -left-12 bottom-4 h-[300px] w-[200px] object-contain -rotate-[12deg] animate-float-slow animate-flicker opacity-80 z-0"
+        className="pointer-events-none absolute left-4 bottom-10 h-[280px] w-[180px] object-contain rotate-[12deg] animate-float-slow animate-flicker opacity-80 z-0"
         style={{ animationDelay: "1.2s" }}
       />
 
@@ -212,7 +221,7 @@ export default function App() {
           }`}
         >
           <span className="text-xl font-semibold tracking-tight">
-            noah<span className="text-[#e8601f]">.</span>
+            Ezhil<span className="text-[#e8601f]">.</span>
           </span>
 
           <ul className="hidden gap-8 text-sm font-medium text-white/70 md:flex">
@@ -259,17 +268,30 @@ export default function App() {
               className={`mb-4 text-lg text-white/70 ${mounted ? "reveal" : ""}`}
               style={{ animationDelay: "0.1s" }}
             >
-              Hey, I am <span className="font-semibold text-[#e8601f]">Noah</span>
+            <p
+  className={`mb-4 text-lg text-white/70 ${mounted ? "reveal" : ""}`}
+  style={{ animationDelay: "0.1s" }}
+>
+  Hey, I am{" "}
+  <a
+    href="https://linkedin.com/in/ezhil-mayil-vaganan-s" // Replace with your actual link
+    target="_blank"
+    rel="noopener noreferrer"
+    className="font-semibold text-[#e8601f] underline-offset-4 hover:underline transition-all duration-300"
+  >
+    Ezhil Mayil Vaganan S
+  </a>
+</p>
             </p>
 
-            <h1
-              className={`text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl ${
-                mounted ? "reveal" : ""
-              }`}
-              style={{ animationDelay: "0.22s" }}
-            >
-              Web Developer
-            </h1>
+           <h1
+  className={`whitespace-nowrap -pb-4 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl ${
+    mounted ? "reveal" : ""
+  }`}
+  style={{ animationDelay: "0.22s" }}
+>
+  Software Developer
+</h1>
 
             <p
               className={`mt-6 max-w-md text-base leading-relaxed text-white/55 ${
@@ -277,7 +299,7 @@ export default function App() {
               }`}
               style={{ animationDelay: "0.34s" }}
             >
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit amet, sed do.
+              I enjoy building reliable, data-driven applications that solve real-world problems — from full-stack web platforms to machine learning and intelligent systems.
             </p>
 
             <div
@@ -285,7 +307,7 @@ export default function App() {
               style={{ animationDelay: "0.46s" }}
             >
               <button className="rounded-full bg-gradient-to-r from-[#f2652e] to-[#d9451e] px-7 py-3 font-semibold text-white shadow-lg shadow-orange-900/40 transition-all duration-300 hover:scale-105 hover:shadow-orange-700/50 active:scale-95">
-                Hire me
+                Work
               </button>
               <button className="grid h-12 w-12 place-items-center rounded-full border border-white/20 text-white/80 transition-all duration-300 hover:border-[#e8601f] hover:text-[#e8601f] hover:rotate-6">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -296,7 +318,7 @@ export default function App() {
               </button>
             </div>
 
-            {/* testimonial card (placed in front of bottom-left lightning bolt) */}
+            {/* Testimonial card */}
             <div
               className={`relative z-10 mt-14 max-w-sm rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md ${
                 mounted ? "reveal" : ""
@@ -307,44 +329,32 @@ export default function App() {
                 &ldquo;
               </span>
               <p className="text-sm leading-relaxed text-white/60">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eimod tempor incididunt ut labore et dolore magna aliqua.
-              </p>
-              <div className="mt-4 flex items-center gap-3">
-                <div className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#f2652e] to-[#7a1f05] text-xs font-bold">
-                  CA
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-white">Carolina Abott</p>
-                  <p className="text-xs text-white/45">Business Owner</p>
-                </div>
-              </div>
+Donʼt worry about outcomes in life we are not playing a T20 match, we are playing a test match just hang in there is 
+always a second innings              </p>
             </div>
           </div>
 
-          {/* RIGHT: Orbit cropped to bottom-right corner, character centered perfectly over it */}
+          {/* RIGHT: Orbit pinned precisely to the bottom-right corner */}
           <div
-            className={`relative flex flex-1 items-end justify-center min-h-[500px] md:justify-end ${
+            className={`relative flex flex-1 items-end justify-end min-h-[500px] overflow-visible ${
               mounted ? "reveal-pop" : ""
             }`}
             style={{ animationDelay: "0.3s" }}
           >
-            {/* Outer Orbit Container - shifted partially down and right like the original */}
-            <div className="absolute right-0 bottom-0 z-10 h-[680px] w-[680px] translate-x-1/4 translate-y-1/4 pointer-events-none">
-              
+            {/* Outer Orbit Container pinned to bottom-0 right-0 */}
+            <div className="absolute right-[-100px] bottom-[-100px] z-10 h-[550px] w-[550px] pointer-events-none">
               {/* Vibrant glowing background backdrop */}
               <div className="absolute inset-0 rounded-full bg-[#e8601f]/15 blur-[100px] animate-pulse-glow" />
 
-              {/* Bold Outer Ring Track (where badges rotate) */}
+              {/* Outer Ring Track */}
               <div className="absolute inset-0 rounded-full border-2 border-dashed border-[#e8601f]/30" />
-              
               {/* Inner Guide Ring */}
-              <div className="absolute inset-20 rounded-full border border-dashed border-white/15" />
-
-              {/* Rotating Wrapper (Controls the speed of the orbits) */}
+              <div className="absolute inset-16 rounded-full border border-dashed border-white/15" />
+              
+              {/* Rotating Wrapper */}
               <div className="absolute inset-0 rounded-full animate-spin-slow">
                 
-                {/* HTML Badge - 0deg (Top) */}
+                {/* HTML Badge - 0deg */}
                 <div className="absolute inset-0" style={{ transform: "rotate(0deg)" }}>
                   <div className="absolute top-0 left-1/2">
                     <div className="animate-spin-slow-rev">
@@ -402,11 +412,14 @@ export default function App() {
               </div>
             </div>
 
-            {/* The Character Image - positioned exactly over the orbit's crest/top */}
+            {/* Hero Character Image with Bottom-Slide Animation */}
             <img
               src="../assets/heros.png"
               alt="Noah Hero Character"
-              className="relative z-20 w-full max-w-[300px] sm:max-w-[360px] md:mr-10 mb-8 object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]"
+              className={`relative z-20 w-full max-w-[320px] object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)] sm:max-w-[380px] md:max-w-[420px] ${
+                mounted ? "animate-slide-up" : "opacity-0"
+              }`}
+              style={{ animationDelay: "1s" }}
             />
           </div>
 

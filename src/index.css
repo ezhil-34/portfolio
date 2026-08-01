@@ -1,3 +1,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@keyframes slideAndFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(140px);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  65% {
+    transform: translateY(-14px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideAndFloat 4s ease-in-out infinite;
+}

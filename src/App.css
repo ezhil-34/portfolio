@@ -1,0 +1,15 @@
+@keyframes slideFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(120px); /* Adjust distance as needed */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  opacity: 0;
+  animation: slideFromBottom 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
