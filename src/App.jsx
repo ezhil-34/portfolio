@@ -31,8 +31,8 @@ const NAV_ITEMS = [
     ),
   },
   {
-    id: "Experience",
-    label: "Experience",
+    id: "Projects",
+    label: "Projects",
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="m22 2-7 20-4-9-9-4Z" />
@@ -244,7 +244,11 @@ export default function App() {
 
       {/* Floating Resume Button Top-Right */}
       <div className="fixed top-6 right-6 z-50">
-        <button className="group flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium backdrop-blur-md transition-all duration-300 hover:border-[#e8601f]/60 hover:bg-[#e8601f]/10">
+        <a
+          href="/resume.pdf"
+          download="Software.pdf"
+          className="group flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:border-[#1db954]/60 hover:bg-[#1db954]/10 hover:text-[#1db954]"
+        >
           <svg
             className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5"
             viewBox="0 0 24 24"
@@ -256,15 +260,14 @@ export default function App() {
             <path d="M14 2v6h6" />
           </svg>
           Download Resume
-        </button>
+        </a>
       </div>
 
       {/* FIXED BOTTOM FLOATING DOCK NAVBAR */}
       <div className="fixed bottom-6 left-0 right-0 z-50 flex justify-center px-4">
         <nav
-          className={`flex items-center gap-2 rounded-full border border-white/10 bg-[#120a07]/80 p-2 shadow-2xl backdrop-blur-xl transition-all duration-300 ${
-            mounted ? "reveal" : ""
-          }`}
+          className={`flex items-center gap-2 rounded-full border border-white/10 bg-[#120a07]/80 p-2 shadow-2xl backdrop-blur-xl transition-all duration-300 ${mounted ? "reveal" : ""
+            }`}
         >
           {NAV_ITEMS.map((item) => {
             const isActive = active === item.id;
@@ -278,20 +281,18 @@ export default function App() {
                 {/* Dock Icon Button with Lift & Scale Effect */}
                 <button
                   onClick={() => scrollToSection(item.id)}
-                  className={`relative flex h-14 w-14 items-center justify-center rounded-full border transition-all duration-300 ease-out group-hover:-translate-y-3 group-hover:scale-125 ${
-                    isActive
-                      ? "border-[#e8601f] bg-[#e8601f]/20 text-[#e8601f] shadow-lg shadow-[#e8601f]/30"
-                      : "border-white/10 bg-white/5 text-white/70 hover:border-white/30 hover:bg-white/10 hover:text-white"
-                  }`}
+                  className={`relative flex h-14 w-14 items-center justify-center rounded-full border transition-all duration-300 ease-out group-hover:-translate-y-3 group-hover:scale-125 ${isActive
+                    ? "border-[#e8601f] bg-[#e8601f]/20 text-[#e8601f] shadow-lg shadow-[#e8601f]/30"
+                    : "border-white/10 bg-white/5 text-white/70 hover:border-white/30 hover:bg-white/10 hover:text-white"
+                    }`}
                 >
                   {item.icon}
                 </button>
 
                 {/* Active Indicator Dot */}
                 <span
-                  className={`mt-1 h-1 w-1 rounded-full bg-[#e8601f] transition-all duration-300 ${
-                    isActive ? "opacity-100 scale-100" : "opacity-0 scale-0"
-                  }`}
+                  className={`mt-1 h-1 w-1 rounded-full bg-[#e8601f] transition-all duration-300 ${isActive ? "opacity-100 scale-100" : "opacity-0 scale-0"
+                    }`}
                 />
               </div>
             );
@@ -339,18 +340,16 @@ export default function App() {
             </p>
 
             <h1
-              className={`whitespace-nowrap -pb-4 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl ${
-                mounted ? "reveal" : ""
-              }`}
+              className={`whitespace-nowrap -pb-4 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl ${mounted ? "reveal" : ""
+                }`}
               style={{ animationDelay: "0.22s" }}
             >
               Software Developer
             </h1>
 
             <p
-              className={`mt-6 max-w-md text-base leading-relaxed text-white/55 ${
-                mounted ? "reveal" : ""
-              }`}
+              className={`mt-6 max-w-md text-base leading-relaxed text-white/55 ${mounted ? "reveal" : ""
+                }`}
               style={{ animationDelay: "0.34s" }}
             >
               I enjoy building reliable, data-driven applications that solve real-world problems — from full-stack web platforms to machine learning and intelligent systems.
@@ -361,7 +360,7 @@ export default function App() {
               style={{ animationDelay: "0.46s" }}
             >
               <button
-                onClick={() => scrollToSection("Experience")}
+                onClick={() => scrollToSection("Projects")}
                 className="rounded-full bg-gradient-to-r from-[#f2652e] to-[#d9451e] px-7 py-3 font-semibold text-white shadow-lg shadow-orange-900/40 transition-all duration-300 hover:scale-105 hover:shadow-orange-700/50 active:scale-95"
               >
                 Work
@@ -380,9 +379,8 @@ export default function App() {
 
             {/* Testimonial card */}
             <div
-              className={`relative z-10 mt-14 max-w-sm rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md ${
-                mounted ? "reveal" : ""
-              }`}
+              className={`relative z-10 mt-14 max-w-sm rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md ${mounted ? "reveal" : ""
+                }`}
               style={{ animationDelay: "0.6s" }}
             >
               <span className="absolute -top-4 left-5 text-5xl font-serif text-[#e8601f]/70">
@@ -396,9 +394,8 @@ export default function App() {
 
           {/* RIGHT: Orbit */}
           <div
-            className={`relative flex flex-1 items-end justify-end min-h-[500px] overflow-visible ${
-              mounted ? "reveal-pop" : ""
-            }`}
+            className={`relative flex flex-1 items-end justify-end min-h-[500px] overflow-visible ${mounted ? "reveal-pop" : ""
+              }`}
             style={{ animationDelay: "0.3s" }}
           >
             <div className="absolute right-[-100px] bottom-[-100px] z-10 h-[550px] w-[550px] pointer-events-none">
@@ -462,9 +459,8 @@ export default function App() {
             <img
               src="../assets/heros.png"
               alt="Noah Hero Character"
-              className={`relative z-20 w-full max-w-[320px] object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)] sm:max-w-[380px] md:max-w-[420px] ${
-                mounted ? "animate-slide-up" : "opacity-0"
-              }`}
+              className={`relative z-20 w-full max-w-[320px] object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)] sm:max-w-[380px] md:max-w-[420px] ${mounted ? "animate-slide-up" : "opacity-0"
+                }`}
               style={{ animationDelay: "1s" }}
             />
           </div>

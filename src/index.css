@@ -2,23 +2,618 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ══════════════════════════════════════════════════════
+   GLOBAL ANIMATION SYSTEM — Portfolio
+   ══════════════════════════════════════════════════════ */
+
+/* ─── Smooth Scroll ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c0705;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e8601f44;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e8601f88;
+}
+
+/* ══════════════════════════════════════════════════════
+   SCROLL-TRIGGERED REVEAL ANIMATIONS
+   ══════════════════════════════════════════════════════ */
+
+/* Base state — hidden until IntersectionObserver triggers */
+.reveal-on-scroll {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Direction variants */
+.reveal-fade-up {
+  transform: translateY(60px);
+}
+
+.reveal-fade-down {
+  transform: translateY(-60px);
+}
+
+.reveal-fade-left {
+  transform: translateX(-80px);
+}
+
+.reveal-fade-right {
+  transform: translateX(80px);
+}
+
+.reveal-scale-in {
+  transform: scale(0.85);
+}
+
+.reveal-blur-in {
+  filter: blur(12px);
+  transform: translateY(30px);
+}
+
+.reveal-rotate-in {
+  transform: perspective(800px) rotateY(25deg) translateX(40px);
+  opacity: 0;
+}
+
+/* Triggered state */
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1) rotateY(0deg);
+  filter: blur(0);
+}
+
+/* ══════════════════════════════════════════════════════
+   TEXT SHIMMER / GRADIENT ANIMATION
+   ══════════════════════════════════════════════════════ */
+
+@keyframes textShimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(90deg,
+      #f3ece3 0%,
+      #e8601f 25%,
+      #f97316 50%,
+      #e8601f 75%,
+      #f3ece3 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShimmer 4s linear infinite;
+}
+
+/* ══════════════════════════════════════════════════════
+   ANIMATED GRADIENT BORDER
+   ══════════════════════════════════════════════════════ */
+
+@keyframes borderRotate {
+  0% {
+    --border-angle: 0deg;
+  }
+
+  100% {
+    --border-angle: 360deg;
+  }
+}
+
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.animated-border {
+  --border-angle: 0deg;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#0c0705, #0c0705) padding-box,
+    conic-gradient(from var(--border-angle),
+      #e8601f 0%,
+      #f97316 25%,
+      #fbbf24 50%,
+      #f97316 75%,
+      #e8601f 100%) border-box;
+  animation: borderRotate 3s linear infinite;
+}
+
+/* ══════════════════════════════════════════════════════
+   GLOW EFFECTS
+   ══════════════════════════════════════════════════════ */
+
+@keyframes glowPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(232, 96, 31, 0.15),
+      0 0 60px rgba(232, 96, 31, 0.05);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(232, 96, 31, 0.3),
+      0 0 80px rgba(232, 96, 31, 0.1);
+  }
+}
+
+.glow-pulse {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════════════════════
+   CURSOR GLOW (applied to body-level overlay)
+   ══════════════════════════════════════════════════════ */
+
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(232, 96, 31, 0.08) 0%,
+      transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  transition: opacity 0.3s;
+}
+
+/* ══════════════════════════════════════════════════════
+   FLOATING PARTICLES
+   ══════════════════════════════════════════════════════ */
+
+@keyframes particleFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-100vh) translateX(40px) scale(0.5);
+  }
+}
+
+.particle {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e8601f;
+  pointer-events: none;
+  z-index: 0;
+  animation: particleFloat linear infinite;
+}
+
+/* ══════════════════════════════════════════════════════
+   KEYFRAME LIBRARY
+   ══════════════════════════════════════════════════════ */
+
+@keyframes floatY {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes floatSlow {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinSlowReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes flicker {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  45% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  78% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(2);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Spring entrance for dock */
+@keyframes dockSpringIn {
+  0% {
+    opacity: 0;
+    transform: translateY(100px) scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.02);
+  }
+
+  70% {
+    transform: translateY(4px) scale(0.99);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Logo letter stagger */
+@keyframes letterReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) rotateX(-90deg);
+    filter: blur(4px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+    filter: blur(0);
+  }
+}
+
+/* Shimmer border */
+@keyframes shimmerBorder {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Draw line */
+@keyframes drawLine {
+  from {
+    height: 0;
+  }
+
+  to {
+    height: 100%;
+  }
+}
+
+/* Underline draw */
+@keyframes drawUnderline {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+/* Typewriter cursor blink */
+@keyframes cursorBlink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Ripple */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Magnetic hover */
+@keyframes magneticPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Card 3D tilt shine */
+@keyframes tiltShine {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.15;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Slide and Float for hero image */
 @keyframes slideAndFloat {
   0% {
     opacity: 0;
     transform: translateY(140px);
   }
+
   30% {
     opacity: 1;
     transform: translateY(0);
   }
+
   65% {
     transform: translateY(-14px);
   }
+
   100% {
     transform: translateY(0);
   }
 }
 
+/* Dot pulse for active nav indicator */
+@keyframes dotPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 96, 31, 0.6);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(232, 96, 31, 0);
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   UTILITY CLASSES
+   ══════════════════════════════════════════════════════ */
+
+.animate-float {
+  animation: floatY 4.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 32s linear infinite;
+}
+
+.animate-spin-slow-rev {
+  animation: spinSlowReverse 32s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 5s ease-in-out infinite;
+}
+
+.animate-flicker {
+  animation: flicker 3.2s ease-in-out infinite;
+}
+
 .animate-slide-up {
-  animation: slideAndFloat 4s ease-in-out infinite;
+  opacity: 0;
+  animation: slideUp 10s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal {
+  opacity: 0;
+  animation: riseIn 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-pop {
+  opacity: 0;
+  animation: popIn 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dock-spring {
+  animation: dockSpringIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-dot-pulse {
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+/* ─── 3D Utilities & Modal Animations ─── */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ══════════════════════════════════════════════════════
+   ACCESSIBILITY
+   ══════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-float,
+  .animate-float-slow,
+  .animate-spin-slow,
+  .animate-spin-slow-rev,
+  .animate-pulse-glow,
+  .animate-flicker,
+  .animate-slide-up,
+  .reveal,
+  .reveal-pop,
+  .animate-dock-spring,
+  .animate-dot-pulse,
+  .text-shimmer,
+  .animated-border,
+  .glow-pulse,
+  .particle {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .cursor-glow {
+    display: none !important;
+  }
 }
