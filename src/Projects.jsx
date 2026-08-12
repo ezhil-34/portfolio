@@ -3,86 +3,125 @@ import React, { useRef, useEffect, useState, useCallback } from "react";
 /* ─── Projects Data ─── */
 const PROJECTS = [
   {
-    id: "neural-dashboard",
-    title: "Neural Dashboard",
-    category: "AI & Analytics",
-    tagline: "Real-time AI telemetry & model monitoring platform",
+    id: "waste-to-wallet",
+    title: "Waste-to-Wallet",
+    category: "FullStack",
+    tagline: "Smart waste management & reward tracking platform",
     description:
-      "Interactive AI analytics platform with model drift detection, neural topology viewers, and automated reporting pipelines.",
+      "Full-stack waste management platform connecting users and waste collectors through secure authentication, waste submissions, and real-time reward tracking.",
     longDescription:
-      "Neural Dashboard provides data science and ML engineering teams with end-to-end visibility into production models. Built for high-frequency telemetry, it monitors inference latency, data drift, and accuracy metrics via WebSockets with hardware-accelerated D3.js visualizations.",
+      "Waste-to-Wallet is a full-stack platform designed to encourage responsible waste disposal by connecting users with waste collectors. The system implements dual-role authentication and authorization, secure RESTful APIs, role-based access control, waste submission workflows, and reward tracking using a scalable client-server architecture.",
     features: [
-      "Real-time WebSocket telemetry & metric aggregation",
-      "Automated model drift detection & bias diagnostic tools",
-      "Customizable drag-and-drop KPI widget dashboard",
-      "Instant alerting integrations (Slack, Webhooks, PagerDuty)",
+      "Dual-role authentication for users and waste collectors",
+      "Role-based access control (RBAC)",
+      "Secure RESTful API architecture",
+      "Waste submission and collection workflows",
+      "Real-time reward and points tracking",
+      "Scalable client-server architecture",
     ],
-    tech: ["React", "Python", "TensorFlow", "D3.js", "FastAPI"],
-    accent: "#8B5CF6",
-    accentGlow: "rgba(139, 92, 246, 0.45)",
-    demoUrl: "https://neural-dashboard-demo.vercel.app",
-    githubUrl: "https://github.com/ezhil-34/neural-dashboard",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    accent: "#10B981",
+    accentGlow: "rgba(16, 185, 129, 0.45)",
+    demoUrl: "YOUR_WASTE_TO_WALLET_LIVE_DEMO_URL",
+    githubUrl: "https://github.com/ezhil-34/waste-to-wallet-react.js",
     icon: (
-      <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M12 2a10 10 0 1 0 10 10" strokeLinecap="round" />
-        <path d="M12 2v10l7-7" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="12" cy="12" r="3" />
+      <svg
+        viewBox="0 0 24 24"
+        className="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      >
+        <path d="M4 7h16" strokeLinecap="round" />
+        <path d="M9 7V4h6v3" strokeLinecap="round" />
+        <path d="M6 7l1 13h10l1-13" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M10 11v5M14 11v5" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    id: "cloudsync-api",
-    title: "CloudSync API",
-    category: "Distributed Systems",
-    tagline: "Scalable microservices engine (100K+ req/sec)",
+    id: "enforcesmart",
+    title: "EnforceSmart",
+    category: "AI & Analytics",
+    tagline: "AI-powered parking violation hotspot & congestion intelligence",
     description:
-      "High-throughput distributed API sync engine designed for multi-region data replication and sub-millisecond cache management.",
+      "Full-stack parking intelligence platform that uses spatial clustering and geolocation analysis to detect violation hotspots and generate risk scores for proactive enforcement.",
     longDescription:
-      "CloudSync API powers enterprise-grade multi-region sync pipelines with zero data loss guarantees. Utilizing gRPC, Redis Cluster, and PostgreSQL logical replication, CloudSync guarantees sub-millisecond data distribution across global regions.",
+      "EnforceSmart is a full-stack parking-congestion intelligence platform built with React.js and FastAPI. It uses DBSCAN spatial clustering and Haversine-based geolocation analysis to identify parking violation hotspots and generate risk scores. REST APIs power live heatmaps and patrol dispatch recommendations, helping enable proactive enforcement instead of reactive patrolling.",
     features: [
-      "Sub-millisecond global cache invalidation with Redis Cluster",
-      "Distributed rate-limiting & adaptive circuit breaking",
-      "Automated zero-downtime database schema migration pipeline",
-      "Full OpenTelemetry tracing & Prometheus monitoring",
+      "DBSCAN-based spatial clustering for violation hotspot detection",
+      "Haversine-based geolocation analysis",
+      "Risk score generation for parking violation hotspots",
+      "REST APIs for real-time intelligence and data delivery",
+      "Live heatmap visualization of violation hotspots",
+      "Patrol dispatch recommendations for proactive enforcement",
     ],
-    tech: ["Node.js", "Docker", "Redis", "PostgreSQL", "gRPC"],
+    tech: ["React.js", "FastAPI", "Python", "DBSCAN", "REST API"],
     accent: "#06B6D4",
     accentGlow: "rgba(6, 182, 212, 0.45)",
-    demoUrl: "https://cloudsync-api-demo.vercel.app",
-    githubUrl: "https://github.com/ezhil-34/cloudsync-api",
+    demoUrl: "https://enforcesmart.netlify.app/",
+    githubUrl: "https://github.com/ezhil-34/enforce_smart",
     icon: (
-      <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M12 12v9" strokeLinecap="round" />
-        <path d="m8 17 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+      <svg
+        viewBox="0 0 24 24"
+        className="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      >
+        <path
+          d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="12" cy="9" r="2.5" />
+        <path d="M4 19h5M15 19h5" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    id: "pixelforge-studio",
-    title: "PixelForge Studio",
-    category: "Design Tools",
-    tagline: "Browser-based 2D/3D design & collaboration tool",
+    id: "resolveiq",
+    title: "ResolveIQ",
+    category: "AI / Customer Support",
+    tagline: "Emotion-Aware Autonomous Customer Support Engine",
     description:
-      "Web-based design studio featuring real-time multiplayer editing, hardware-accelerated WebGL engine, and AI layout generation.",
+      "AI-powered customer support platform that understands customer emotion, urgency, churn risk, and autonomously triggers resolution workflows.",
     longDescription:
-      "PixelForge Studio enables product designers and engineers to collaborate live on complex UI/UX components. With infinite canvas rendering powered by WebAssembly and WebGL, it seamlessly handles thousands of vector nodes at smooth 60 FPS.",
+      "ResolveIQ is an AI-powered autonomous customer support engine designed to move beyond traditional intent-based chatbots. It analyzes customer conversations using emotion, urgency, loyalty, and churn signals, then determines the appropriate resolution strategy. Based on the AI-driven triage decision, ResolveIQ can simulate business actions such as issuing refunds, creating replacement orders, escalating critical cases to senior agents, and generating emotionally calibrated customer responses. An explainability dashboard makes every AI decision transparent by showing detected signals, risk scores, reasoning, and actions taken.",
     features: [
-      "Multiplayer real-time canvas editing with CRDT sync",
-      "Hardware-accelerated WebGL vector rendering pipeline",
-      "AI-assisted automatic component extraction & layout generation",
-      "One-click export to React, Tailwind CSS, & Figma API",
+      "AI-powered emotion detection and emotional intensity scoring",
+      "Context-aware urgency and criticality assessment",
+      "Customer churn and loyalty risk analysis",
+      "AI-driven autonomous triage and resolution decisions",
+      "Automated refund and compensation workflow simulation",
+      "Replacement order and expedited shipping workflow",
+      "Intelligent human escalation for high-risk cases",
+      "Explainable AI dashboard showing signals, reasoning, and decisions",
+      "Emotionally calibrated AI-generated customer responses",
+      "Real-time support analytics and resolution activity tracking",
     ],
-    tech: ["Next.js", "WebGL", "Socket.io", "Wasm", "TailwindCSS"],
-    accent: "#F59E0B",
-    accentGlow: "rgba(245, 158, 11, 0.45)",
-    demoUrl: "https://pixelforge-studio.vercel.app",
-    githubUrl: "https://github.com/ezhil-34/pixelforge-studio",
+    tech: [
+      "React",
+      "TailwindCSS",
+      "Claude API",
+      "FastAPI",
+      "REST APIs",
+      "Recharts",
+    ],
+    accent: "#EF4444",
+    accentGlow: "rgba(239, 68, 68, 0.45)",
+    demoUrl: "https://flowzint-f45c7.web.app/",
+    githubUrl: "https://github.com/ezhil-34/FlowZint",
     icon: (
-      <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <path d="M3 9h18" />
-        <path d="M9 21V9" />
+      <svg
+        viewBox="0 0 24 24"
+        className="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      >
+        <path d="M12 3l8 4v5c0 4.5-3.1 7.8-8 9-4.9-1.2-8-4.5-8-9V7l8-4z" />
+        <path d="M8 12l2.5 2.5L16 9" />
       </svg>
     ),
   },
@@ -123,29 +162,31 @@ const PROJECTS = [
     ),
   },
   {
-    id: "quantum-vision",
-    title: "Quantum Vision",
-    category: "Computer Vision",
-    tagline: "Edge AI object detection & tracking framework",
+    id: "human-digital-twin",
+    title: "Human Digital Twin",
+    category: "Generative AI / Social Simulation",
+    tagline: "High-fidelity AI agents for human behavior simulation",
     description:
-      "High-throughput computer vision platform for real-time object tracking, spatial depth estimation, and WebGPU inference.",
+      "AI-powered social laboratory that models individual personality, memories, values, and behavior from conversational interviews to simulate and test human responses.",
     longDescription:
-      "Quantum Vision brings real-time machine vision directly to web browsers and edge devices. Utilizing WebGPU acceleration, it executes spatial object tracking and 3D bounding box detection at 60 FPS with minimal latency.",
+      "Human Digital Twin creates participant-specific AI agents from voice interviews using Whisper, LLMs, and BFI-2 personality modeling. A multi-agent architecture combines psychologist, behavioral economist, and sociologist perspectives to build evidence-grounded behavioral profiles for realistic survey and social simulation experiments.",
     features: [
-      "60 FPS browser-native edge inference using WebGPU & ONNX",
-      "Spatial multi-object tracking & 3D bounding box projection",
-      "Automated dataset annotation & active learning loops",
-      "Ultra-low latency WebRTC stream processing",
+      "Voice-based adaptive interviews with Whisper speech-to-text",
+      "BFI-2 personality modeling and behavioral trait inference",
+      "Multi-agent expert reflection for psychological and social analysis",
+      "Memory, values, relationships, and life-event extraction",
+      "Evidence-grounded human behavior simulation and survey testing",
     ],
-    tech: ["PyTorch", "WebGPU", "ONNX", "OpenCV", "React"],
-    accent: "#EC4899",
-    accentGlow: "rgba(236, 72, 153, 0.45)",
-    demoUrl: "https://quantum-vision.vercel.app",
-    githubUrl: "https://github.com/ezhil-34/quantum-vision",
+    tech: ["Python", "LLMs", "Whisper", "BFI-2", "Multi-Agent AI", "NLP"],
+    accent: "#8B5CF6",
+    accentGlow: "rgba(139, 92, 246, 0.45)",
+    demoUrl: "",
+    githubUrl: "",
     icon: (
       <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
-        <circle cx="12" cy="12" r="3" />
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+        <path d="M16 3.5a3 3 0 0 1 0 9" />
       </svg>
     ),
   },
@@ -725,10 +766,10 @@ export default function Projects() {
             />
             <span>
               {!isAutoRotateEnabled
-                ? "▶ Resume Auto-Rotate (Manual Mode Active)"
+                ? "▶ Auto-Rotate"
                 : isStageHovered
-                  ? "⏸ Auto-Rotate Paused (Hovered)"
-                  : "⏸ Stop Auto-Rotate (Manual Mode)"}
+                  ? "⏸ Auto-Rotate "
+                  : "⏸ Stop Auto-Rotate "}
             </span>
           </button>
         </div>
