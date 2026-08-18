@@ -516,15 +516,11 @@ export default function Projects() {
           ref={headingRef}
           className={`reveal-on-scroll reveal-fade-up ${headingRevealed ? "revealed" : ""} text-center mb-10 md:mb-14`}
         >
-          <span className="inline-block font-mono text-xs font-semibold tracking-[0.2em] text-[#e8601f] uppercase bg-[#e8601f]/10 px-3.5 py-1.5 rounded-lg mb-4 border border-[#e8601f]/20">
-            Interactive Portfolio
-          </span>
+
           <h2 className="text-3xl font-extrabold sm:text-5xl lg:text-6xl tracking-tight">
-            Featured <span className="text-shimmer">3D Projects</span>
+            <span className="text-shimmer">Projects</span>
           </h2>
-          <p className="mt-4 max-w-xl mx-auto text-white/55 text-sm sm:text-base leading-relaxed">
-            Cards continuously rotate in a top-to-bottom 3D cascading wave. Hover over the stage to pause rotation and explore specs.
-          </p>
+
 
           {/* Centered animated underline */}
           <div className="relative mt-6 h-[2px] w-36 mx-auto">
